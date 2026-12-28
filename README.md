@@ -141,6 +141,10 @@ cd frontend && npm test
 ## Limits
 
 - The check proves the quote is real. It can't prove that the AI understood it, so the page is always shown.
+- A correct answer can leave out a condition. On the 60 test questions, about 1 in 6 correct answers did. For
+  example, "refills take up to 3 business days" leaves out that urgent ones are answered the same day. The others
+  were about calling after a hospital stay, booking an interpreter, nurse approvals, late patients, temperature
+  logs, counting stock, infection training, masks and power strips. Read the highlighted page before acting.
 - Scanned PDFs have no text to read. They are refused with a message.
 - Every search looks at every passage. That is fine for a clinic, not for millions of pages.
 - Complex page layouts can lose or mix up text. Side boxes in the CDC toolkit are read out of order.
