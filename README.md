@@ -27,6 +27,9 @@ the ones the test questions were written for. The agencies have no connection to
 You need Python 3.11+ and Node 22.12+. You don't need Docker or a database: a private Postgres with vector
 search installs with pip.
 
+On some Linux computers that Postgres stops with "server closed the connection unexpectedly", because it needs a
+CPU with AVX-512. If so, set `DATABASE_URL` in `backend/.env` to any other Postgres with pgvector.
+
 ```bash
 cd backend
 python -m venv .venv
