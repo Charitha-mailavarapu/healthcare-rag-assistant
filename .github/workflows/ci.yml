@@ -11,7 +11,7 @@ jobs:
     # there it stops with "Illegal instruction". So the tests use the official image, new and empty each run.
     services:
       postgres:
-        image: pgvector/pgvector:pg17
+        image: pgvector/pgvector:pg18
         env: { POSTGRES_PASSWORD: ci-only }
         ports: ["5432:5432"]
         options: >-
@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: pgvector/pgvector:pg17
+        image: pgvector/pgvector:pg18
         env: { POSTGRES_PASSWORD: ci-only }
         ports: ["5432:5432"]
         options: >-
