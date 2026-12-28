@@ -36,7 +36,9 @@ card, stop and check, because this setup shouldn't need one.
    `LLM_MODEL` in `render.yaml`.
 2. **GitHub:** push the project and open the Actions tab. Wait until all three jobs are green. Render won't deploy
    before that.
-3. **Neon:** make a project and copy the **direct** connection string, not the pooled one.
+3. **Neon:** make a project in **AWS US East (Ohio)**, next to the API (`region: ohio` in `render.yaml`). Neither
+   region can be changed later. Then copy the **direct** connection string, not the pooled one: Connect, and turn
+   **Connection pooling** off.
 4. **Google Cloud:** make a project and open Google Auth Platform.
    - Fill in the app name and your email, and choose **External**.
    - Under Clients, create a client of type **Web application**.

@@ -5,6 +5,7 @@ services:
     name: healthcare-rag-api
     runtime: docker
     plan: free
+    region: ohio # next to the Neon database (AWS us-east-2). It can't be changed later
     healthCheckPath: /api/health
     autoDeployTrigger: checksPass # nothing goes live until every GitHub check is green
     envVars:
