@@ -1,0 +1,554 @@
+:root {
+  --ink: #1d2b53;
+  --soft: #55628a;
+  --desk: #d5e2ea;
+  --paper: #ffffff;
+  --line: #b4c6d2;
+  --marker: #ffe14d;
+  --stop: #a32638;
+  color: var(--ink);
+  background: var(--desk);
+  font: 1.0625rem/1.5 "Hanken Grotesk Variable", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+[hidden] {
+  display: none;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+mark {
+  padding: 0.08em 0;
+  background: var(--marker);
+  color: inherit;
+  box-decoration-break: clone;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0.6rem 1.25rem;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+a.button {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+button.danger {
+  background: var(--stop);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button.link,
+button.plain {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 500;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+input,
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+}
+label {
+  display: block;
+  font-weight: 600;
+}
+.quiet {
+  color: var(--soft);
+}
+.problem {
+  color: var(--stop);
+  font-weight: 550;
+}
+.loading {
+  padding: 3rem;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  background: var(--ink);
+  color: #fff;
+}
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.top a,
+.bar a {
+  padding: 0.3rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+.top button {
+  padding: 0.3rem 0;
+  background: none;
+  font-weight: 500;
+}
+.top nav,
+.bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.bar,
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  max-width: 88rem;
+  margin: auto;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+}
+.foot {
+  color: var(--soft);
+}
+.top nav [aria-current],
+.bar nav [aria-current],
+.who [aria-current] {
+  box-shadow: 0 3px 0 var(--marker);
+}
+.top :focus-visible {
+  outline-color: var(--marker);
+}
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  align-items: center;
+  margin-left: auto;
+}
+.who button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+main {
+  max-width: 92rem;
+  margin: auto;
+  padding: 2.5rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.note {
+  margin-bottom: 1.5rem;
+}
+.ask div {
+  display: flex;
+  margin-top: 0.4rem;
+}
+.reply {
+  margin-top: 2.5rem;
+}
+.reply > * + * {
+  margin-top: 1.25rem;
+}
+.reply li + li {
+  margin-top: 1.5rem;
+}
+.reply li p {
+  max-width: 34rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+button.source {
+  margin-top: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  background: none;
+  box-shadow: inset 0 -2px 0 var(--marker);
+  color: var(--ink);
+  font-weight: 550;
+  text-align: left;
+}
+button.source[aria-pressed="true"] {
+  background: var(--marker);
+}
+.reply li p.old {
+  margin-top: 0.4rem;
+  color: var(--stop);
+  font-size: 1rem;
+}
+.suggestions {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.suggestions li {
+  margin-top: 0.5rem;
+}
+
+.sheet {
+  position: sticky;
+  top: 1.5rem;
+}
+.sheet header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+}
+.paper {
+  max-height: 72vh;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  overflow-y: auto;
+  background: var(--paper);
+  font-family: "Literata Variable", serif;
+  line-height: 1.75;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.sheet footer {
+  margin-top: 0.6rem;
+  color: var(--soft);
+  text-align: right;
+}
+
+.wide {
+  max-width: 62rem;
+}
+.wide > * + * {
+  margin-top: 1.5rem;
+}
+.add {
+  display: grid;
+  grid-template-columns: 1.3fr 1.3fr 0.8fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+}
+.add p {
+  grid-column: 1 / -1;
+}
+.library li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--paper);
+}
+.library li + li {
+  margin-top: 2px;
+}
+.actions {
+  display: flex;
+  flex: none;
+  gap: 1.25rem;
+  align-items: center;
+}
+.table {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+}
+th,
+td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--desk);
+  text-align: left;
+  vertical-align: top;
+}
+td:last-child {
+  white-space: nowrap;
+}
+td.no_answer {
+  font-weight: 650;
+}
+td.failed {
+  color: var(--stop);
+  font-weight: 650;
+}
+
+.front {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: center;
+  max-width: 88rem;
+  min-height: calc(100vh - 9.5rem);
+  margin: auto;
+}
+.front > section > * + * {
+  margin-top: 1.5rem;
+}
+.front h1 {
+  max-width: 13em;
+  font-size: clamp(2.4rem, 4.8vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.front .lead {
+  max-width: 34rem;
+  font-size: 1.25rem;
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.ways button {
+  padding: 0.85rem 1.5rem;
+}
+button.second {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink);
+}
+.door form {
+  display: grid;
+  gap: 1rem;
+  max-width: 24rem;
+}
+.door details form {
+  margin-top: 1rem;
+}
+summary {
+  width: fit-content;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sample {
+  margin: 0;
+}
+.sample figcaption {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.sample blockquote {
+  margin: 0;
+  padding: clamp(1.75rem, 4vw, 3.75rem);
+  background: var(--paper);
+  font: 1.35rem/1.75 "Literata Variable", serif;
+}
+.sample blockquote p + p,
+.sample cite {
+  margin-top: 1.5rem;
+}
+.sample cite {
+  display: block;
+  color: var(--soft);
+  font: 1rem/1.4 "Hanken Grotesk Variable", sans-serif;
+}
+.sample mark {
+  background: linear-gradient(var(--marker) 0 0) 0 / 100% no-repeat;
+  animation: highlight 900ms 400ms ease-out backwards;
+}
+@keyframes highlight {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+.shelf ul {
+  margin-top: 0.75rem;
+}
+.shelf li + li {
+  margin-top: 2px;
+}
+.shelf li button {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 500;
+  text-align: left;
+}
+.shelf li button:hover {
+  box-shadow: inset 6px 0 0 var(--marker);
+}
+.shelf li span:last-child {
+  flex: none;
+}
+.working {
+  width: fit-content;
+  margin-top: 2.5rem;
+  background: linear-gradient(var(--marker) 0 0) 0 / 0 100% no-repeat;
+  font-size: 1.25rem;
+  animation: reading 2.4s ease-in-out infinite;
+}
+@keyframes reading {
+  60%,
+  100% {
+    background-size: 100% 100%;
+  }
+}
+
+.door,
+.read {
+  max-width: 48rem;
+  min-height: calc(100vh - 9.5rem);
+}
+.door > * + *,
+.read > * + * {
+  margin-top: 1.25rem;
+}
+.door section,
+.door details {
+  margin-top: 2.25rem;
+}
+.door section > * + * {
+  margin-top: 0.75rem;
+}
+.google {
+  min-height: 44px;
+}
+.read h1,
+.door h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.25rem);
+}
+.read .lead {
+  font-size: 1.35rem;
+}
+.read > h2 {
+  margin-top: 2.75rem;
+  font-size: 1.4rem;
+}
+.read > h2 + p {
+  margin-top: 0.5rem;
+}
+.steps {
+  counter-reset: step;
+}
+.read .steps {
+  margin-top: 2.5rem;
+}
+.steps li {
+  position: relative;
+  padding: 0 0 1.75rem 3.5rem;
+  counter-increment: step;
+}
+.steps li::before {
+  position: absolute;
+  left: 0;
+  width: 2.1rem;
+  background: var(--marker);
+  content: counter(step);
+  font-weight: 700;
+  line-height: 2.1rem;
+  text-align: center;
+}
+.steps li:not(:last-child)::after {
+  position: absolute;
+  top: 2.1rem;
+  bottom: 0;
+  left: 1.05rem;
+  border-left: 1.5px solid var(--line);
+  content: "";
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.75rem 2.5rem;
+  margin-bottom: 0;
+  padding: 1.5rem;
+  background: var(--paper);
+}
+.facts dt {
+  color: var(--soft);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .desk,
+  .front,
+  .add,
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet {
+    position: static;
+  }
+  .facts dd + dt {
+    margin-top: 0.5rem;
+  }
+  .front {
+    padding-top: 1.5rem;
+  }
+  .facts {
+    row-gap: 0;
+  }
+  .who {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+  .working {
+    background-size: 100% 100%;
+  }
+}

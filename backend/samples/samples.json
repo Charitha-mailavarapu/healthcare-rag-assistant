@@ -1,0 +1,70 @@
+[
+  {
+    "file": "clinic/scheduling-and-follow-up-visits.pdf",
+    "title": "Scheduling and Follow-up Visits",
+    "audience": "everyone",
+    "published": 2026
+  },
+  {
+    "file": "clinic/prescription-refill-requests.pdf",
+    "title": "Prescription Refill Requests",
+    "audience": "everyone",
+    "published": 2026
+  },
+  {
+    "file": "clinic/vaccine-fridge-procedure.pdf",
+    "title": "Vaccine Fridge Procedure",
+    "audience": "everyone",
+    "published": 2026
+  },
+  {
+    "file": "clinic/medical-records-and-privacy.pdf",
+    "title": "Medical Records and Privacy",
+    "audience": "everyone",
+    "published": 2026
+  },
+  {
+    "file": "clinic/language-help-and-access.pdf",
+    "title": "Language Help and Access",
+    "audience": "everyone",
+    "published": 2026
+  },
+  {
+    "file": "clinic/billing-adjustments.pdf",
+    "title": "Billing Adjustments",
+    "audience": "managers",
+    "published": 2026
+  },
+  {
+    "file": "public/cdc-vaccine-storage-toolkit-2026.pdf",
+    "title": "CDC Vaccine Storage and Handling Toolkit",
+    "audience": "everyone",
+    "published": 2026,
+    "source": "https://stacks.cdc.gov/view/cdc/258326/cdc_258326_DS1.pdf",
+    "sha256": "bc251449aff54e273c0eebc1e703e1b9db9385cda6f1c2de5772d31072db090e"
+  },
+  {
+    "file": "public/cdc-infection-prevention-outpatient-2016.pdf",
+    "title": "CDC Infection Prevention for Outpatient Settings",
+    "audience": "everyone",
+    "published": 2016,
+    "source": "https://www.cdc.gov/infectioncontrol/pdf/outpatient/guide.pdf",
+    "sha256": "9a37f4c924f89496a472dfbdde89132652a14ce70ad73c9bf78243dac32bf4a5"
+  },
+  {
+    "file": "public/hhs-hipaa-privacy-summary-2003.pdf",
+    "title": "HHS Summary of the HIPAA Privacy Rule",
+    "audience": "everyone",
+    "published": 2003,
+    "source": "https://www.hhs.gov/sites/default/files/privacysummary.pdf",
+    "sha256": "5d9b0ed5336cecffd0ab569d2315f5b6de6db0eff644f7b91dfcc6454a490111"
+  },
+  {
+    "file": "public/osha-bloodborne-exposure-2011.pdf",
+    "title": "OSHA Bloodborne Exposure Incidents",
+    "audience": "everyone",
+    "published": 2011,
+    "source": "https://www.osha.gov/sites/default/files/publications/bbfact04.pdf",
+    "sha256": "d224c59995311fe7c71ad72684b3ec0e111b5f87976b2a3afac41f3f2628d479"
+  }
+]

@@ -1,0 +1,75 @@
+# Render reads this file and makes both services. Values marked "sync: false" are asked for once, on
+# Render's own page, so no secret is ever in this repo. See docs/deploy.md.
+services:
+  - type: web
+    name: healthcare-rag-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass # nothing goes live until every GitHub check is green
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: MANAGER_EMAILS
+        sync: false
+      - key: EMBED_BASE_URL
+        sync: false
+      - key: EMBED_API_KEY
+        sync: false
+      - key: EMBED_MODEL # change these after you measure, see docs/deploy.md
+        value: "@cf/baai/bge-m3"
+      - key: EMBED_SIZE
+        value: "1024"
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: "@cf/openai/gpt-oss-120b"
+      - key: LLM_MAX_TOKENS
+        value: "2500"
+      - key: LLM_REASONING_EFFORT
+        value: low
+      - key: GUEST_ACCESS
+        value: "true"
+      - key: DAILY_AI_QUESTIONS
+        value: "80"
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
+      - key: FRONTEND_DIR # the pages have their own service below
+        value: /none
+
+  - type: web
+    name: healthcare-rag-assistant
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: checksPass
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL
+        sync: false

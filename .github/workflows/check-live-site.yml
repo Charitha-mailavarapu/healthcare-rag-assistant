@@ -1,0 +1,16 @@
+# Run by hand from the Actions tab after a deploy. Set API_URL and SITE_URL first, under
+# Settings, Secrets and variables, Actions, Variables. It asks one question, so it can use one AI call.
+name: Check live site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 backend/smoke.py "$API_URL" --site "$SITE_URL"
+        env:
+          API_URL: ${{ vars.API_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
