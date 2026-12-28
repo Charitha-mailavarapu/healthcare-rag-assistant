@@ -11,7 +11,7 @@
  {"q": "How soon after mixing must a varicella vaccine be given?", "where": [["CDC Vaccine Storage and Handling Toolkit", 26]], "facts": [["30 minutes", "thirty minutes"]]},
  {"q": "How often should the vaccine storage procedures be reviewed?", "where": [["CDC Vaccine Storage and Handling Toolkit", 8]], "facts": [["annually", "year", "yearly"]]},
  {"q": "Which kind of temperature device is the most accurate?", "where": [["CDC Vaccine Storage and Handling Toolkit", 13]], "facts": [["data logger", "ddl"]]},
- {"q": "How often should a backup generator be tested?", "where": [["CDC Vaccine Storage and Handling Toolkit", 20]], "facts": [["quarterly", "quarter", "3 months", "three months"]]},
+ {"q": "How often should a backup generator be tested?", "where": [["CDC Vaccine Storage and Handling Toolkit", 20], ["CDC Vaccine Storage and Handling Toolkit", 37]], "facts": [["quarterly", "quarter", "3 months", "three months"]]},
  {"q": "Is it okay to plug the vaccine fridge into a power strip?", "where": [["CDC Vaccine Storage and Handling Toolkit", 16]], "facts": [["not", "never", "no", "don't", "avoid"]]},
  {"q": "When is soap and water better than hand sanitizer?", "where": [["CDC Infection Prevention for Outpatient Settings", 9], ["CDC Infection Prevention for Outpatient Settings", 25]], "facts": [["visibly soiled"]]},
  {"q": "Can we wash gloves and use them again?", "where": [["CDC Infection Prevention for Outpatient Settings", 10], ["CDC Infection Prevention for Outpatient Settings", 32]], "facts": [["not", "never", "no", "don't", "avoid"]]},

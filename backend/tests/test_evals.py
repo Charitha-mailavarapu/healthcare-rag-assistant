@@ -69,3 +69,13 @@ def test_grading():
     assert grade(unknown, Outcome("no_answer")) == "correct"
     assert grade(unknown, said("Anything")) == "wrong"
     assert not mentions("Do it now", "no")
+
+
+def test_cannot_and_short_forms_count_as_not():
+    for text in ("Staff cannot approve it", "You can't", "You can\u2019t", "They DON'T do this"):
+        assert mentions(text, "not"), text
+    for text in ("Staff can approve it", "It is important", "Wait for the tent", "Note this"):
+        assert not mentions(text, "not"), text
+    # Only "not" is widened. Other key words still need an exact match.
+    assert not mentions("You cannot", "never")
+    assert not mentions("You can't", "no")

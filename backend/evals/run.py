@@ -40,9 +40,15 @@ def load(name: str) -> list[Case]:
     return cases
 
 
+# "You cannot" and "you can't" say "not" too, with a straight or a curly apostrophe.
+NEGATIVE = re.compile(r"\bcannot\b|\w+n['\u2019]t\b")
+
+
 def mentions(text: str, fact: str) -> bool:
     """Whole words only, so "no" is not found inside "now", or "5" inside "15"."""
     tidy = " ".join(text.lower().split())
+    if fact == "not" and NEGATIVE.search(tidy):
+        return True
     return re.search(rf"(?<!\w){re.escape(fact)}(?!\w)", tidy) is not None
 
 
