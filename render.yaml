@@ -41,7 +41,7 @@ services:
       - key: GUEST_ACCESS
         value: "true"
       - key: DAILY_AI_QUESTIONS
-        value: "80"
+        value: "120"
       - key: CLIENT_IP_HEADER
         value: CF-Connecting-IP
       - key: FRONTEND_DIR # the pages have their own service below

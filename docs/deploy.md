@@ -14,17 +14,17 @@ Cloudflare says it [does not train on what you send](https://developers.cloudfla
 
 ## How many questions is that?
 
-A question sends about 1,800 tokens and gets back up to about 500. These are estimates from the price list, so
-watch the real numbers in your dashboard.
+`gpt-oss-120b` was measured on the 60 test questions on 28 December 2026. A question sent about 900 tokens and got
+back about 90. The other two are estimates from the price list, so watch the real numbers in your dashboard.
 
 | Answer model | Neurons per question | Questions a day |
 | --- | --- | --- |
-| `@cf/openai/gpt-oss-120b` | about 90 | about 110 |
+| `@cf/openai/gpt-oss-120b` | 37, measured | about 270 |
 | `@cf/google/gemma-4-26b-a4b-it` | about 30 | about 350 |
 | `@cf/qwen/qwen3-30b-a3b-fp8` | about 25 | about 400 |
 
-A failed first try is asked again, which costs double. `DAILY_AI_QUESTIONS=80` leaves room for that with the
-largest model. The same question asked twice uses the AI once.
+A failed first try is asked again, which costs double. `DAILY_AI_QUESTIONS=120` leaves room for that: even if
+every question needs a second try, that is about 8,900 neurons. The same question asked twice uses the AI once.
 
 ## Steps
 
