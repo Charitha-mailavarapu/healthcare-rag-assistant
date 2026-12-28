@@ -118,8 +118,9 @@ _DOUBLE = '["\u201c\u201d]'
 
 
 def locate(quote: str, passage: str) -> tuple[int, int] | None:
-    """Finds the quote, forgiving only line breaks, capitals and the style of quotes or dashes."""
-    words = quote.strip().strip("\"'\u201c\u201d\u2018\u2019. ").split()
+    """Finds the quote, forgiving only line breaks, capitals, spaces around "/" and the style of
+    quotes or dashes. Every letter must match."""
+    words = re.sub(r"\s*/\s*", "/", quote).strip().strip("\"'\u201c\u201d\u2018\u2019. ").split()
     if len(words) < 3:
         return None
     pattern = r"\s+".join(_flexible(word) for word in words)
@@ -136,6 +137,8 @@ def _flexible(word: str) -> str:
             out += _SINGLE
         elif re.fullmatch(_DOUBLE, character):
             out += _DOUBLE
+        elif character == "/":
+            out += r"\s*/\s*"
         else:
             out += re.escape(character)
     return out

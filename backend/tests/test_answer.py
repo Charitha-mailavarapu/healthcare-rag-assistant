@@ -79,6 +79,26 @@ def test_harmless_differences_are_forgiven(quote):
     assert locate(quote, TEXT) is not None
 
 
+def test_only_the_spaces_around_a_slash_are_forgiven():
+    page = "Repeat it anytime policies are updated/ revised. Use a refrigerator/freezer unit."
+    for quote in (
+        "anytime policies are updated/revised",
+        "anytime policies are updated / revised",
+        "anytime policies are updated/ revised",
+        "Use a refrigerator / freezer unit",
+    ):
+        place = locate(quote, page)
+        assert place is not None, quote
+        assert page[place[0] : place[1]].replace(" ", "") == quote.replace(" ", "")
+    for quote in (
+        "anytime policies are updated revised",
+        "anytime policies are updatedrevised",
+        "anytime policies are updated/removed",
+        "anytime policies are updated/revise",
+    ):
+        assert locate(quote, page) is None, quote
+
+
 def test_quotes_are_matched_as_plain_text_not_patterns():
     assert locate(".* .* .*", TEXT) is None
     assert locate("cost (each) is $5", "The cost (each) is $5 today") is not None
